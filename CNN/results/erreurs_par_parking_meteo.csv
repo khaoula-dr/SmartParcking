@@ -1,0 +1,10 @@
+parking,weather,faux_positifs,faux_negatifs,total_erreurs
+PUC,Cloudy,0,29,29
+PUC,Rainy,0,317,317
+PUC,Sunny,17,569,586
+UFPR04,Cloudy,6,28,34
+UFPR04,Rainy,0,9,9
+UFPR04,Sunny,6,0,6
+UFPR05,Cloudy,2,3,5
+UFPR05,Rainy,0,81,81
+UFPR05,Sunny,22,0,22
