@@ -138,15 +138,10 @@ Une variante du réseau intègre la Batch Normalization après les couches convo
 Les annotations XML du dataset PKLot permettent de localiser les places de stationnement dans une image complète et d'associer chaque région à son état d'occupation.
 
 ```mermaid
-flowchart TD
-    A["Image complète du parking"] --> B["Lecture du fichier XML"]
-    B --> C["Localisation des places"]
-    C --> D["Extraction des régions"]
-    D --> E["Classification CNN"]
-    E --> F["État de chaque place"]
-    F --> G["Comptage des places libres et occupées"]
+flowchart LR
+    A["Image complète du parking"] --> B["Lecture du fichier XML"] --> C["Localisation des places"] --> D["Extraction des régions"]
+    D --> E["Classification CNN"] --> F["État de chaque place"] --> G["Comptage des places libres et occupées"]
 ```
-
 ### 4.4 Dataset PKLot
 
 Le dataset PKLot doit être téléchargé séparément et placé dans le dossier `dataset/` à la racine du dossier `CNN/`.
