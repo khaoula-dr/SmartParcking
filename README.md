@@ -101,7 +101,10 @@ Smart-Parking/
 │   ├── masque_parking.png
 │   ├── model_parking.p
 │   ├── statistiques_parking.csv
-│   └── README.md
+│   ├── graphe_distribution.png
+│   ├── graphe_confusion.png
+│   ├── graphe_apprentissage.png
+│   └── graphe_precision.png
 │
 ├── docs/
 │
@@ -376,7 +379,7 @@ Lancer l'entraînement du modèle (génère `model_parking.p`) :
 python train.py
 ```
 
-Générer les graphiques d'évaluation (facultatif) :
+Générer les graphiques d'évaluation (`graphe_distribution.png`, `graphe_confusion.png`, `graphe_apprentissage.png`, `graphe_precision.png`) :
 
 ```bash
 python visualisation.py
