@@ -2,7 +2,7 @@
 
 ## 1. Présentation du projet
 
-**Smart Parking** est un projet académique réalisé dans le cadre du module Big Data et Intelligence Artificielle à l'ENSA Marrakech, durant l'année universitaire 2025–2026.
+**Smart Parking** est un projet académique réalisé dans le cadre du module Big Data et Intelligence Artificielle à l'ENSA Marrakech, durant l'année universitaire 2026–2027.
 
 Il vise à concevoir et développer un système intelligent capable de détecter les places de stationnement libres et occupées à partir d'images et de vidéos, de calculer le taux d'occupation d'un parking et de présenter les résultats à travers une interface de visualisation.
 
@@ -436,4 +436,4 @@ Projet académique réalisé à l'ENSA Marrakech dans le cadre du module Big Dat
 
 **Encadrant :** Pr. El Kabtane Hamada
 
-**Année universitaire :** 2025–2026
+**Année universitaire :** 2026–2027
