@@ -84,6 +84,8 @@ Smart-Parking/
 │
 ├── SVM/
 │   ├── dataset/
+│   │   ├── empty/
+│   │   └── occupied/
 │   │
 │   ├── videos/
 │   │   └── video_parking.mp4
@@ -91,18 +93,14 @@ Smart-Parking/
 │   ├── templates/
 │   │   └── dashboard.html
 │   │
-│   ├── models/
-│   │   └── model_parking.p
-│   │
-│   ├── src/
-│   │   ├── train.py
-│   │   ├── fonctions.py
-│   │   ├── detection.py
-│   │   └── visualisation.py
-│   │
-│   ├── masque_parking.png
-│   ├── statistiques_parking.csv
+│   ├── train.py
+│   ├── fonctions.py
+│   ├── detection.py
+│   ├── visualisation.py
 │   ├── app.py
+│   ├── masque_parking.png
+│   ├── model_parking.p
+│   ├── statistiques_parking.csv
 │   └── README.md
 │
 ├── docs/
@@ -212,7 +210,7 @@ flowchart TD
 
 ### 5.3 Dataset et entraînement
 
-Le modèle est entraîné sur le dataset Kaggle `Parking_Lot_Detection_Counter`.
+Le modèle est entraîné sur le dataset Kaggle `Parking_Lot_Detection_Counter`. Les images sont organisées dans `SVM/dataset/` en deux sous-dossiers : `empty/` (places libres) et `occupied/` (places occupées).
 
 | Caractéristique | Valeur |
 |---|---|
@@ -225,7 +223,7 @@ Le modèle est entraîné sur le dataset Kaggle `Parking_Lot_Detection_Counter`.
 | Noyau | RBF |
 | Paramètre C | 1.0 |
 | Paramètre gamma | scale |
-| Modèle sauvegardé | `model_parking.p` |
+| Modèle sauvegardé | `model_parking.p` (généré par `train.py`) |
 
 La répartition des données est stratifiée :
 
@@ -250,11 +248,13 @@ Le traitement des changements est effectué périodiquement, toutes les 30 frame
 
 ### 5.5 Masque de parking
 
-Le masque est créé manuellement à partir d'une image de référence de la vidéo.
+Le masque est créé manuellement avec le logiciel Inkscape à partir d'une image de référence extraite de la vidéo. Des rectangles blancs sont dessinés sur chaque place, sur un fond noir, puis l'image est exportée au format PNG en 1920 × 1080 pixels (`masque_parking.png`).
 
 - Les régions blanches correspondent aux places à analyser.
 - Les régions noires correspondent aux zones ignorées.
 - Chaque région définie représente un emplacement de stationnement.
+
+Le masque est lu avec OpenCV (`connectedComponentsWithStats`), qui extrait automatiquement les coordonnées de chaque rectangle blanc.
 
 Cette méthode suppose une caméra fixe. Un changement de position ou d'angle de vue peut nécessiter la création d'un nouveau masque.
 
@@ -273,8 +273,9 @@ Il présente notamment :
 - L'heure de la dernière mise à jour.
 - L'évolution de l'occupation.
 - L'historique récent des statistiques.
+- Les notifications signalant les places qui se libèrent.
 
-Les statistiques sont également enregistrées dans le fichier `statistiques_parking.csv`.
+Les statistiques sont également enregistrées dans le fichier `statistiques_parking.csv` (toutes les 30 frames).
 
 ### 5.7 Indicateurs d'occupation
 
@@ -352,22 +353,39 @@ Enfin, exécuter :
 
 ### 7.5 Exécuter l'approche SVM
 
+Préparer les données :
+
+- Télécharger le dataset Kaggle `Parking_Lot_Detection_Counter` et placer les images dans `SVM/dataset/empty/` et `SVM/dataset/occupied/`.
+- Placer la vidéo du parking dans `SVM/videos/video_parking.mp4`.
+
+Installer les dépendances nécessaires :
+
+```bash
+pip install opencv-python scikit-learn scikit-image numpy matplotlib seaborn flask
+```
+
 Se placer dans le dossier SVM :
 
 ```bash
 cd SVM
 ```
 
-Lancer l'entraînement du modèle :
+Lancer l'entraînement du modèle (génère `model_parking.p`) :
 
 ```bash
-python src/train.py
+python train.py
 ```
 
-Lancer la détection vidéo :
+Générer les graphiques d'évaluation (facultatif) :
 
 ```bash
-python src/detection.py
+python visualisation.py
+```
+
+Lancer la détection vidéo (appuyer sur `q` pour quitter) :
+
+```bash
+python detection.py
 ```
 
 Lancer le dashboard Flask :
@@ -381,8 +399,6 @@ Puis ouvrir dans le navigateur :
 ```text
 http://127.0.0.1:5000
 ```
-
-Les commandes doivent être adaptées si les scripts sont placés différemment dans la version réelle du dépôt.
 
 ## 8. Résultats expérimentaux
 
