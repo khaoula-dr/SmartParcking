@@ -119,29 +119,16 @@ Smart-Parking/
 L'approche CNN vise à apprendre automatiquement les caractéristiques visuelles permettant de distinguer une place libre d'une place occupée.
 
 Elle repose sur le dataset **PKLot**, qui contient des images de parkings dans différentes conditions météorologiques ainsi que des annotations XML décrivant les emplacements et leur état d'occupation.
-
 ### 4.2 Architecture du modèle
 
 ```mermaid
-flowchart TD
-    A["Image d'une place"] --> B["Prétraitement"]
-    B --> C["Redimensionnement 64 × 64"]
-    C --> D["Conservation des proportions"]
-    D --> E["Padding noir"]
-    E --> F["Normalisation RGB : [0,1]"]
-
-    F --> G["Conv2D : 32 filtres"]
-    G --> H["MaxPooling"]
-    H --> I["Conv2D : 64 filtres"]
-    I --> J["MaxPooling"]
-    J --> K["Conv2D : 128 filtres"]
-    K --> L["MaxPooling"]
-
-    L --> M["Global Average Pooling"]
-    M --> N["Dense : 64 neurones"]
-    N --> O["Dropout : 0.5"]
-    O --> P["Sigmoid"]
-    P --> Q["Classification : libre ou occupée"]
+flowchart LR
+    A["Image RGB"] --> B["Prétraitement<br/>64 × 64<br/>Padding et normalisation"]
+    B --> C["3 blocs convolutifs<br/>32 → 64 → 128 filtres<br/>Conv2D + MaxPooling"]
+    C --> D["Global Average Pooling"]
+    D --> E["Dense 64<br/>Dropout 0.5"]
+    E --> F["Sigmoid"]
+    F --> G["Libre / Occupée"]
 ```
 
 Une variante du réseau intègre la Batch Normalization après les couches convolutives afin d'étudier son influence sur les performances.
