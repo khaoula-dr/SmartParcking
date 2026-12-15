@@ -106,9 +106,7 @@ Smart-Parking/
 │   ├── graphe_apprentissage.png
 │   └── graphe_precision.png
 │
-├── docs/
-│
-├── requirements.txt
+├── .gitattributes
 ├── .gitignore
 └── README.md
 ```
