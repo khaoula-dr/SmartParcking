@@ -356,10 +356,10 @@ Enfin, exécuter :
 
 ### 7.5 Exécuter l'approche SVM
 
-Préparer les données :
+Les données sont déjà incluses dans le dépôt :
 
-- Télécharger le dataset Kaggle `Parking_Lot_Detection_Counter` et placer les images dans `SVM/dataset/empty/` et `SVM/dataset/occupied/`.
-- Placer la vidéo du parking dans `SVM/videos/video_parking.mp4`.
+- le dataset (issu du dataset Kaggle `Parking_Lot_Detection_Counter`) dans `SVM/dataset/empty/` et `SVM/dataset/occupied/` ;
+- la vidéo du parking dans `SVM/videos/video_parking.mp4`, stockée avec Git LFS (cloner le dépôt avec Git LFS installé, ou télécharger la vidéo depuis sa page GitHub).
 
 Installer les dépendances nécessaires :
 
